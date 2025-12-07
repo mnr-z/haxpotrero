@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unirse al Host HaxBall</title>
+    <script src="https://www.haxball.com/js/hbclient.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: linear-gradient(to bottom, #1e90ff, #87cefa);
+            color: #fff;
+            margin: 0;
+        }
+        h1 {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        #joinBtn {
+            padding: 15px 40px;
+            font-size: 20px;
+            background-color: #00BFFF;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            color: #fff;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        #joinBtn:hover {
+            transform: scale(1.05);
+            background-color: #009ACD;
+        }
+    </style>
+</head>
+<body>
+    <h1>⚽ Unirse al Host HaxBall</h1>
+    <button id="joinBtn">Unirse al Host</button>
+
+    <script>
+        const ROOM_NAME = "⚽x5 gana sigue | HaxPotrero🧉";
+        const MAX_PLAYERS = 20;
+
+        document.getElementById("joinBtn").onclick = () => {
+            try {
+                HBInit({
+                    roomName: ROOM_NAME,
+                    maxPlayers: MAX_PLAYERS,
+                    public: true
+                });
+                alert("Conectando al host: " + ROOM_NAME);
+            } catch (e) {
+                alert("Error al conectarse al host: " + e.message);
+            }
+        };
+    </script>
+</body>
+</html>
